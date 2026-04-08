@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <!-- Favicon -->
+  <link rel="icon" href="../assets/images/ui/favicon.svg" type="image/svg+xml">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="In-depth mission briefs, room difficulty, and cinematic mission details for our immersive escape rooms. Plan your perfect escape." />
+  <meta name="keywords" content="escape room details, mission brief, room difficulty, immersive escape, VaultEscape rooms" />
+  <title>Room Details | VaultEscape Immersive Experiences</title>
+
+  <!-- SEO & Social Media -->
+  <link rel="canonical" href="https://vaultescape.com/pages/service-details.html" />
+  <meta property="og:title" content="Room Details | VaultEscape Immersive Experiences" />
+  <meta property="og:description" content="In-depth mission briefs, room difficulty, and cinematic details for our escape rooms. Plan your adventure today!" />
+  <meta property="og:image" content="../assets/images/ui/og-image.webp" />
+  <meta property="og:url" content="https://vaultescape.com/pages/service-details.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Room Details | VaultEscape Immersive Experiences" />
+  <meta name="twitter:description" content="Plan your perfect escape. Full mission briefs and difficulty ratings for every VaultEscape room." />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EntertainmentBusiness",
+    "name": "VaultEscape",
+    "description": "Premium immersive escape room experiences with cinematic themes.",
+    "url": "https://vaultescape.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "123 Mystery Lane, Suite 101",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10001"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/rtl.css">
+  <script src="../assets/js/plugins/lucide.min.js"></script>
+  <style>
+    /* ── Service Details Layout ── */
+    .sd-hero {
+      position: relative;
+      height: 70vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      color: white;
+      overflow: hidden;
+      background: var(--clr-primary-dark);
+      padding-top: calc(var(--nav-height) + 40px);
+      /* Clear fixed navbar with extra buffer */
+    }
+
+    .sd-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform .8s ease;
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    .sd-hero:hover .sd-hero-bg {
+      transform: scale(1.05);
+    }
+
+    .sd-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(10, 38, 71, 0.2), rgba(10, 38, 71, 0.95));
+      z-index: 1;
+    }
+
+    .sd-hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .sd-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      background: var(--clr-accent);
+      color: var(--clr-primary);
+      font-weight: 700;
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      border-radius: 4px;
+      margin-bottom: 24px;
+    }
+
+    .sd-title {
+      margin-bottom: 12px;
+      color: white;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+    }
+
+    .sd-tagline {
+      font-size: 1.25rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin-bottom: 48px;
+      line-height: 1.5;
+      font-family: var(--font-body);
+    }
+
+    /* Stats Bar */
+    .sd-stats-bar {
+      display: flex;
+      gap: 48px;
+      padding: 32px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .sd-stat-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .sd-stat-icon {
+      color: var(--clr-accent);
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+    }
+
+    .sd-stat-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sd-stat-label {
+      font-size: .7rem;
+      text-transform: uppercase;
+      opacity: 0.6;
+      letter-spacing: .08em;
+      margin-bottom: 2px;
+    }
+
+    .sd-stat-value {
+      font-weight: 700;
+      font-size: 1rem;
+      color: white;
+    }
+
+    /* Content Area */
+    .sd-main-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 80px;
+      padding: 100px 0;
+    }
+
+    .sd-section {
+      margin-bottom: 80px;
+    }
+
+    .sd-section-head {
+      margin-bottom: 32px;
+    }
+
+    .sd-section-title {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: var(--clr-primary);
+    }
+
+    .sd-section-title i {
+      color: var(--clr-accent);
+    }
+
+    .sd-description {
+      font-size: 1.15rem;
+      line-height: 1.9;
+      color: var(--clr-text-light);
+    }
+
+    /* Mission Steps */
+    .sd-process-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .sd-process-step {
+      display: flex;
+      gap: 28px;
+      padding: 32px;
+      background: var(--clr-white);
+      border-radius: 16px;
+      border: 1px solid var(--clr-border);
+      box-shadow: var(--shadow-sm);
+      transition: all .3s ease;
+    }
+
+    .sd-process-step:hover {
+      transform: translateY(-4px);
+      border-color: var(--clr-accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .sd-process-num {
+      width: 56px;
+      height: 56px;
+      background: var(--clr-primary);
+      color: var(--clr-accent);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .sd-process-content h4 {
+      margin-bottom: 8px;
+      font-size: 1.25rem;
+      color: var(--clr-primary);
+    }
+
+    .sd-process-content p {
+      font-size: .95rem;
+      color: var(--clr-text-muted);
+    }
+
+    /* Sidebar Card */
+    .sd-sidebar {
+      position: sticky;
+      top: 120px;
+    }
+
+    .sd-booking-card {
+      background: var(--clr-primary-dark);
+      color: white;
+      padding: 48px 32px;
+      border-radius: 24px;
+      box-shadow: var(--shadow-xl);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sd-booking-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--clr-accent);
+    }
+
+    .sd-price-tag {
+      margin-bottom: 32px;
+    }
+
+    .sd-price-large {
+      font-size: 3rem;
+      font-family: var(--font-heading);
+      color: var(--clr-accent);
+      font-weight: 700;
+      line-height: 1;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .sd-price-label {
+      font-size: .9rem;
+      opacity: 0.6;
+    }
+
+    .sd-spec-list {
+      margin: 32px 0;
+      text-align: left;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 32px;
+    }
+
+    .sd-spec-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      font-size: .95rem;
+    }
+
+    .sd-spec-label {
+      opacity: 0.5;
+    }
+
+    .sd-spec-value {
+      font-weight: 600;
+      color: var(--clr-accent);
+    }
+
+    /* Related Services */
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .related-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--clr-border);
+      transition: all .3s ease;
+    }
+
+    p#sd-tagline {
+      color: #c9a84c;
+    }
+
+    .related-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--clr-accent);
+    }
+
+    .related-img {
+      height: 180px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .related-body {
+      padding: 24px;
+    }
+
+    .related-body h4 {
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .related-body p {
+      font-size: .85rem;
+      color: var(--clr-text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .sd-main-grid {
+        grid-template-columns: 1fr;
+        gap: 64px;
+      }
+
+      .sd-sidebar {
+        position: static;
+        max-width: 500px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .related-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sd-stats-bar {
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+
+      .sd-hero {
+        height: auto;
+        padding: 140px 0 80px;
+      }
+    }
+
+    /* Dark Mode Utility */
+    [data-theme="dark"] .sd-process-step {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    [data-theme="dark"] .sd-description {
+      color: rgba(230, 237, 243, 0.8);
+    }
+
+    [data-theme="dark"] .sd-section-title {
+      color: white;
+    }
+
+    [data-theme="dark"] .sd-process-content h4 {
+      color: white;
+    }
+
+    [data-theme="dark"] .related-card {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    [data-theme="dark"] .related-card h4 {
+      color: white;
+    }
+  </style>
+</head>
+
+<body id="service-detail-page">
+  <!-- Navbar -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="VaultEscape Home">
+        <div class="logo-icon" aria-hidden="true">
+          <img src="../assets/images/ui/logo.svg" alt="VaultEscape Logo" width="32" height="32">
+        </div>
+        <span>Vault<em>Escape</em></span>
+      </a>
+
+      <ul class="nav-menu" role="list">
+        <li class="nav-item">
+          <span class="nav-link" tabindex="0" aria-haspopup="true">Home <span class="chevron"
+              aria-hidden="true">▾</span></span>
+          <div class="nav-dropdown" role="menu">
+            <a href="index.html" role="menuitem"><span class="dd-icon">🏠</span> Home 1 — Editorial</a>
+            <a href="index-2.html" role="menuitem"><span class="dd-icon">✨</span> Home 2 — Cinematic</a>
+          </div>
+        </li>
+        <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+        <li class="nav-item"><a href="services.html" class="nav-link active">Services</a></li>
+        <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+        <li class="nav-item">
+          <span class="nav-link" tabindex="0" aria-haspopup="true">Pages <span class="chevron"
+              aria-hidden="true">▾</span></span>
+          <div class="nav-dropdown" role="menu">
+            <a href="404.html" role="menuitem"><span class="dd-icon">⚠️</span> 404 Error</a>
+            <a href="coming-soon.html" role="menuitem"><span class="dd-icon">⏳</span> Coming Soon</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <span class="nav-link" tabindex="0" aria-haspopup="true">Dashboard <span class="chevron"
+              aria-hidden="true">▾</span></span>
+          <div class="nav-dropdown" role="menu">
+            <a href="dashboard-admin.html" role="menuitem"><span class="dd-icon">⚙️</span> Admin Dashboard</a>
+            <a href="dashboard-user.html" role="menuitem"><span class="dd-icon">👤</span> User Dashboard</a>
+          </div>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="nav-toggle-btn" data-theme-toggle id="theme-toggle" aria-label="Toggle dark mode"
+          title="Toggle dark mode">🌙</button>
+        <button class="nav-toggle-btn" data-rtl-toggle id="rtl-toggle" aria-label="Toggle RTL/LTR layout"
+          title="Toggle RTL/LTR" style="font-size:.72rem;padding:0 6px;width:auto;min-width:48px">RTL →</button>
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="signup.html" class="btn btn-accent btn-sm">Get Started</a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-label="Mobile navigation">
+    <div class="mobile-nav">
+      <div class="mobile-nav-link" data-mobile-toggle="mob-home-sub">
+        Home <span>▾</span>
+      </div>
+      <div id="mob-home-sub" class="mobile-sub" style="display:none">
+        <a href="index.html" class="mobile-sub-item">🏠 Home 1 — Editorial</a>
+        <a href="index-2.html" class="mobile-sub-item">✨ Home 2 — Cinematic</a>
+      </div>
+      <a href="about.html" class="mobile-nav-link">About</a>
+      <a href="services.html" class="mobile-nav-link active">Services</a>
+      <a href="blog.html" class="mobile-nav-link">Blog</a>
+      <a href="contact.html" class="mobile-nav-link">Contact</a>
+      <div class="mobile-nav-link" data-mobile-toggle="mob-pages-sub">
+        Pages <span>▾</span>
+      </div>
+      <div id="mob-pages-sub" class="mobile-sub" style="display:none">
+        <a href="404.html" class="mobile-sub-item">⚠️ 404 Error</a>
+        <a href="coming-soon.html" class="mobile-sub-item">⏳ Coming Soon</a>
+      </div>
+      <div class="mobile-nav-link" data-mobile-toggle="mob-dash-sub">
+        Dashboard <span>▾</span>
+      </div>
+      <div id="mob-dash-sub" class="mobile-sub" style="display:none">
+        <a href="dashboard-admin.html" class="mobile-sub-item">⚙️ Admin Dashboard</a>
+        <a href="dashboard-user.html" class="mobile-sub-item">👤 User Dashboard</a>
+      </div>
+    </div>
+    <div class="mobile-actions">
+      <a href="login.html" class="btn btn-outline btn-sm w-100">Login</a>
+      <a href="signup.html" class="btn btn-accent btn-sm w-100">Get Started</a>
+    </div>
+    <div class="mobile-toggles">
+      <button class="nav-toggle-btn" data-theme-toggle aria-label="Toggle dark mode">🌙</button>
+      <button class="nav-toggle-btn" data-rtl-toggle aria-label="Toggle RTL"
+        style="font-size:.72rem;width:auto;min-width:48px;padding:0 6px">RTL →</button>
+    </div>
+  </div>
+
+  <!-- Unified Hero Section -->
+  <section class="sd-hero">
+    <div id="sd-hero-bg" class="sd-hero-bg"></div>
+    <div class="sd-hero-overlay"></div>
+    <div class="container sd-hero-content">
+      <div class="reveal-left">
+        <div id="sd-category" class="sd-badge">Escape Room</div>
+        <h1 id="sd-title" class="sd-title">Loading...</h1>
+        <p id="sd-tagline" class="sd-tagline"></p>
+
+        <!-- Stats Row -->
+        <div class="sd-stats-bar">
+          <div class="sd-stat-item">
+            <div class="sd-stat-icon"><i data-lucide="star"></i></div>
+            <div class="sd-stat-info">
+              <span class="sd-stat-label">Difficulty</span>
+              <span id="sd-stat-difficulty" class="sd-stat-value">--/5</span>
+            </div>
+          </div>
+          <div class="sd-stat-item">
+            <div class="sd-stat-icon"><i data-lucide="users"></i></div>
+            <div class="sd-stat-info">
+              <span class="sd-stat-label">Players</span>
+              <span id="sd-stat-players" class="sd-stat-value">--</span>
+            </div>
+          </div>
+          <div class="sd-stat-item">
+            <div class="sd-stat-icon"><i data-lucide="clock"></i></div>
+            <div class="sd-stat-info">
+              <span class="sd-stat-label">Duration</span>
+              <span id="sd-stat-duration" class="sd-stat-value">--</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Area -->
+  <section class="container">
+    <div class="sd-main-grid">
+      <!-- Left Column: Story & Process -->
+      <div class="sd-content">
+        <!-- Story Section -->
+        <div class="sd-section reveal">
+          <h2 class="sd-section-title"><i data-lucide="book-open"></i> The Story</h2>
+          <p id="sd-description" class="sd-description"></p>
+        </div>
+
+        <!-- Mission Steps -->
+        <div class="sd-section reveal">
+          <h2 class="sd-section-title"><i data-lucide="map"></i> The Mission</h2>
+          <div id="sd-process" class="sd-process-grid">
+            <!-- Dynamically Populated -->
+          </div>
+        </div>
+
+        <!-- Benefits/Specs -->
+        <div class="sd-section reveal">
+          <h2 class="sd-section-title"><i data-lucide="check-circle-2"></i> What's Included</h2>
+          <div id="sd-benefits" class="grid-2 gap-3">
+            <!-- Dynamically Populated -->
+          </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="sd-section reveal">
+          <h2 class="sd-section-title"><i data-lucide="help-circle"></i> Frequently Asked Questions</h2>
+          <div id="sd-faqs" class="accordion">
+            <!-- Dynamically Populated -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Sidebar -->
+      <aside class="sd-sidebar reveal-right">
+        <div class="sd-booking-card">
+          <div class="sd-price-tag">
+            <span id="sd-price" class="sd-price-large">$00</span>
+            <span class="sd-price-label">Per Explorer</span>
+          </div>
+          <a href="contact.html" class="btn btn-accent btn-block btn-lg mb-4">Book This Room</a>
+          <p class="fs-xs opacity-60">Instant confirmation. 24h free cancellation.</p>
+
+          <div class="sd-spec-list">
+            <div class="sd-spec-item">
+              <span class="sd-spec-label">Theme</span>
+              <span id="sd-spec-theme" class="sd-spec-value">--</span>
+            </div>
+            <div class="sd-spec-item">
+              <span class="sd-spec-label">Success Rate</span>
+              <span id="sd-spec-success" class="sd-spec-value">Moderate</span>
+            </div>
+            <div class="sd-spec-item">
+              <span class="sd-spec-label">Age Limit</span>
+              <span id="sd-spec-age" class="sd-spec-value">12+</span>
+            </div>
+          </div>
+
+          <div class="flex gap-2 justify-center mt-2">
+            <div class="p-2 bg-white-10 rounded-sm" title="Wheelchair Accessible"><i data-lucide="accessibility"
+                class="w-4 h-4 text-accent"></i></div>
+            <div class="p-2 bg-white-10 rounded-sm" title="Climate Controlled"><i data-lucide="thermometer"
+                class="w-4 h-4 text-accent"></i></div>
+            <div class="p-2 bg-white-10 rounded-sm" title="Free Lockers"><i data-lucide="lock"
+                class="w-4 h-4 text-accent"></i></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Related Rooms -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head center">
+        <div class="section-label">More Adventures</div>
+        <h2 class="section-title">Explore Other Rooms</h2>
+      </div>
+      <div id="sd-related" class="related-grid mb-6">
+        <!-- Dynamically Populated -->
+      </div>
+      <div class="text-center mt-3">
+        <a href="services.html" class="btn btn-outline">View All Rooms</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+    <!-- ======================== FOOTER ======================== -->
+  <footer id="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <div class="logo-icon">
+              <img src="../assets/images/ui/logo.svg" alt="VaultEscape Logo" width="32" height="32">
+            </div>
+            <span>Vault<em>Escape</em></span>
+          </a>
+          <p>VaultEscape — Masterfully crafted immersive experiences designed to challenge your mind and thrill your
+            pulse. Escape the ordinary.</p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social-link" aria-label="LinkedIn">in</a>
+            <a href="#" class="footer-social-link" aria-label="Twitter">𝕏</a>
+            <a href="#" class="footer-social-link" aria-label="Facebook">f</a>
+            <a href="#" class="footer-social-link" aria-label="Avvo">A</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Experience Rooms</h5>
+          <nav class="footer-links" aria-label="Room themes">
+            <a href="service-details.html?service=haunted-mansion">Haunted Mansion</a>
+            <a href="service-details.html?service=prison-break">Prison Break</a>
+            <a href="service-details.html?service=spy-mission">Spy Mission</a>
+            <a href="service-details.html?service=treasure-hunt">Treasure Hunt</a>
+            <a href="services.html">Gift Cards</a>
+            <a href="contact.html">Group Bookings</a>
+          </nav>
+        </div>
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <nav class="footer-links" aria-label="Quick links">
+            <a href="about.html">Our Story</a>
+            <a href="blog.html">Escape Blog</a>
+            <a href="contact.html">Book A Room</a>
+            <a href="login.html">Player Portal</a>
+            <a href="404.html">404 Page</a>
+            <a href="coming-soon.html">Coming Soon</a>
+          </nav>
+        </div>
+        <div class="footer-col">
+          <h5>Connect</h5>
+          <div class="footer-contact-item"><span class="icon">📍</span><span>123 Mystery Lane, Suite 101<br />New York,
+              NY 10001</span></div>
+          <div class="footer-contact-item"><span class="icon">📞</span><span>(555) ESC-APES</span></div>
+          <div class="footer-contact-item"><span class="icon">✉️</span><span>hello@vaultescape.com</span></div>
+          <div class="footer-contact-item"><span class="icon">🕐</span><span>Mon – Sun: 10am – 11pm</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p style="margin:0">&copy; 2026 VaultEscape. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Play</a>
+          <a href="#">Waiver Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <script src="../assets/js/main.js"></script>
+</body>
+
+</html>
+
+
+

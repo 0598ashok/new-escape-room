@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <!-- Favicon -->
+  <link rel="icon" href="../assets/images/ui/favicon.svg" type="image/svg+xml">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Explore our selection of premium escape rooms, from high-stakes bank heists to ancient tomb mysteries. Book your immersive adventure at VaultEscape today!" />
+  <title>Experience Rooms | VaultEscape Immersive Adventures</title>
+  
+  <!-- SEO & Social Media -->
+  <link rel="canonical" href="https://vaultescape.com/pages/services.html" />
+  <meta property="og:title" content="Escape Room Experiences | Our Immersive Rooms" />
+  <meta property="og:description" content="Choose your mission. Solve the puzzles. Escape the room. Explore our cinematic rooms." />
+  <meta property="og:image" content="../assets/images/ui/og-image.webp" />
+  <meta property="og:url" content="https://vaultescape.com/pages/services.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Escape Room Experiences | VaultEscape" />
+  <meta name="twitter:description" content="Haunted Mansion, Prison Break, Spy Mission and more. Choose your ultimate escape room adventure." />
+  <meta name="keywords" content="escape rooms, immersive rooms, haunted mansion escape room, prison break game, spy mission, treasure hunt VaultEscape" />
+  
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Haunted Mansion"
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/rtl.css">
+  <script src="../assets/js/plugins/lucide.min.js"></script>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="VaultEscape Home">
+        <div class="logo-icon" aria-hidden="true">
+          <img src="../assets/images/ui/logo.svg" alt="VaultEscape Logo" width="32" height="32">
+        </div>
+        <span>Vault<em>Escape</em></span>
+      </a>
+
+      <ul class="nav-menu" role="list">
+        <li class="nav-item">
+          <span class="nav-link" tabindex="0" aria-haspopup="true">Home <span class="chevron"
+              aria-hidden="true">▾</span></span>
+          <div class="nav-dropdown" role="menu">
+            <a href="index.html" role="menuitem"><span class="dd-icon">🏠</span> Home 1 — Editorial</a>
+            <a href="index-2.html" role="menuitem"><span class="dd-icon">✨</span> Home 2 — Cinematic</a>
+          </div>
+        </li>
+        <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+        <li class="nav-item"><a href="services.html" class="nav-link active">Services</a></li>
+        <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+        <li class="nav-item">
+          <span class="nav-link" tabindex="0" aria-haspopup="true">Pages <span class="chevron"
+              aria-hidden="true">▾</span></span>
+          <div class="nav-dropdown" role="menu">
+            <a href="404.html" role="menuitem"><span class="dd-icon">⚠️</span> 404 Error</a>
+            <a href="coming-soon.html" role="menuitem"><span class="dd-icon">⏳</span> Coming Soon</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <span class="nav-link" tabindex="0" aria-haspopup="true">Dashboard <span class="chevron"
+              aria-hidden="true">▾</span></span>
+          <div class="nav-dropdown" role="menu">
+            <a href="dashboard-admin.html" role="menuitem"><span class="dd-icon">⚙️</span> Admin Dashboard</a>
+            <a href="dashboard-user.html" role="menuitem"><span class="dd-icon">👤</span> User Dashboard</a>
+          </div>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="nav-toggle-btn" data-theme-toggle id="theme-toggle" aria-label="Toggle dark mode"
+          title="Toggle dark mode">🌙</button>
+        <button class="nav-toggle-btn" data-rtl-toggle id="rtl-toggle" aria-label="Toggle RTL/LTR layout"
+          title="Toggle RTL/LTR" style="font-size:.72rem;padding:0 6px;width:auto;min-width:48px">RTL →</button>
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="signup.html" class="btn btn-accent btn-sm">Get Started</a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-label="Mobile navigation">
+    <div class="mobile-nav">
+      <div class="mobile-nav-link" data-mobile-toggle="mob-home-sub">
+        Home <span>▾</span>
+      </div>
+      <div id="mob-home-sub" class="mobile-sub" style="display:none">
+        <a href="index.html" class="mobile-sub-item">🏠 Home 1 — Editorial</a>
+        <a href="index-2.html" class="mobile-sub-item">✨ Home 2 — Cinematic</a>
+      </div>
+      <a href="about.html" class="mobile-nav-link">About</a>
+      <a href="services.html" class="mobile-nav-link active">Services</a>
+      <a href="blog.html" class="mobile-nav-link">Blog</a>
+      <a href="contact.html" class="mobile-nav-link">Contact</a>
+      <div class="mobile-nav-link" data-mobile-toggle="mob-pages-sub">
+        Pages <span>▾</span>
+      </div>
+      <div id="mob-pages-sub" class="mobile-sub" style="display:none">
+        <a href="404.html" class="mobile-sub-item">⚠️ 404 Error</a>
+        <a href="coming-soon.html" class="mobile-sub-item">⏳ Coming Soon</a>
+      </div>
+      <div class="mobile-nav-link" data-mobile-toggle="mob-dash-sub">
+        Dashboard <span>▾</span>
+      </div>
+      <div id="mob-dash-sub" class="mobile-sub" style="display:none">
+        <a href="dashboard-admin.html" class="mobile-sub-item">⚙️ Admin Dashboard</a>
+        <a href="dashboard-user.html" class="mobile-sub-item">👤 User Dashboard</a>
+      </div>
+    </div>
+    <div class="mobile-actions">
+      <a href="login.html" class="btn btn-outline btn-sm w-100">Login</a>
+      <a href="signup.html" class="btn btn-accent btn-sm w-100">Get Started</a>
+    </div>
+    <div class="mobile-toggles">
+      <button class="nav-toggle-btn" data-theme-toggle aria-label="Toggle dark mode">🌙</button>
+      <button class="nav-toggle-btn" data-rtl-toggle aria-label="Toggle RTL"
+        style="font-size:.72rem;width:auto;min-width:48px;padding:0 6px">RTL →</button>
+    </div>
+  </div>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="container relative">
+      <div class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">›</span><span>Rooms</span></div>
+      <h1>Our Escape Rooms</h1>
+      <p class="hero-subtitle">Immersive 60-minute adventures designed to test your wit, teamwork, and nerve.</p>
+    </div>
+  </div>
+
+  <!-- Filter Bar -->
+  <section class="section-sm section-alt border-bottom">
+    <div class="container align-center gap-2 flex-wrap">
+      <span class="fs-sm fw-600 text-muted mr-2">Category:</span>
+      <div class="services_filter_buttons">
+        <button class="service-filter-btn active" data-svc-filter="all">All Rooms</button>
+        <button class="service-filter-btn" data-svc-filter="horror">Horror</button>
+        <button class="service-filter-btn" data-svc-filter="action">Action</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== SERVICES GRID ======================== -->
+  <section class="section">
+    <div class="container">
+      <div class="grid-3 grid-equal">
+        <div class="reveal" data-svc-cat="horror">
+          <a href="service-details.html?service=haunted-mansion" class="service-card card h-100"
+            style="padding:0; display:flex; flex-direction:column;">
+            <div class="card-img-full" style="height:200px; flex-shrink:0;">
+              <img src="../assets/images/content/haunted_mansion.webp" alt="Haunted Mansion" loading="lazy">
+            </div>
+            <div style="padding:var(--sp-5); flex:1; display:flex; flex-direction:column;">
+              <h3 style="margin-bottom:var(--sp-2);">Haunted Mansion</h3>
+              <p style="margin-bottom:var(--sp-3); color:var(--clr-text-light);">Uncover the secrets of the Blackwood
+                Estate. Can you break the curse before the spirits find you?</p>
+              <div class="btn btn-ghost btn-sm mt-auto" style="margin-top:auto;">View Room <span class="arrow">→</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="reveal" style="transition-delay:.08s" data-svc-cat="action">
+          <a href="service-details.html?service=prison-break" class="service-card card h-100"
+            style="padding:0; display:flex; flex-direction:column;">
+            <div class="card-img-full" style="height:200px; flex-shrink:0;">
+              <img src="../assets/images/content/prison_break.webp" alt="Prison Break" loading="lazy">
+            </div>
+            <div style="padding:var(--sp-5); flex:1; display:flex; flex-direction:column;">
+              <h3 style="margin-bottom:var(--sp-2);">Prison Break</h3>
+              <p style="margin-bottom:var(--sp-3); color:var(--clr-text-light);">You've been wrongly accused. You have
+                60 minutes to navigate the tunnels and find your way to freedom.</p>
+              <div class="btn btn-ghost btn-sm mt-auto" style="margin-top:auto;">View Room <span class="arrow">→</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="reveal" style="transition-delay:.16s" data-svc-cat="action">
+          <a href="service-details.html?service=spy-mission" class="service-card card h-100"
+            style="padding:0; display:flex; flex-direction:column;">
+            <div class="card-img-full" style="height:200px; flex-shrink:0;">
+              <img src="../assets/images/content/spy_mission.webp" alt="Spy Mission">
+            </div>
+            <div style="padding:var(--sp-5); flex:1; display:flex; flex-direction:column;">
+              <h3 style="margin-bottom:var(--sp-2);">Spy Mission</h3>
+              <p style="margin-bottom:var(--sp-3); color:var(--clr-text-light);">Infiltrate the enemy headquarters,
+                retrieve the encrypted drive, and extract without being detected.</p>
+              <div class="btn btn-ghost btn-sm mt-auto" style="margin-top:auto;">View Room <span class="arrow">→</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="reveal" style="transition-delay:.24s" data-svc-cat="action">
+          <a href="service-details.html?service=treasure-hunt" class="service-card card h-100"
+            style="padding:0; display:flex; flex-direction:column;">
+            <div class="card-img-full" style="height:200px; flex-shrink:0;">
+              <img src="../assets/images/content/treasure_hunt.webp" alt="Treasure Hunt">
+            </div>
+            <div style="padding:var(--sp-5); flex:1; display:flex; flex-direction:column;">
+              <h3 style="margin-bottom:var(--sp-2);">Treasure Hunt</h3>
+              <p style="margin-bottom:var(--sp-3); color:var(--clr-text-light);">Follow the map of the ancient explorers
+                to find the lost diamond of the Aztec gods.</p>
+              <div class="btn btn-ghost btn-sm mt-auto" style="margin-top:auto;">View Room <span class="arrow">→</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="reveal" style="transition-delay:.32s" data-svc-cat="action">
+          <a href="service-details.html?service=lost-tomb" class="service-card card h-100"
+            style="padding:0; display:flex; flex-direction:column;">
+            <div class="card-img-full" style="height:200px; flex-shrink:0;">
+              <img src="../assets/images/content/lost_tomb.webp" alt="The Lost Tomb">
+            </div>
+            <div style="padding:var(--sp-5); flex:1; display:flex; flex-direction:column;">
+              <h3 style="margin-bottom:var(--sp-2);">The Lost Tomb</h3>
+              <p style="margin-bottom:var(--sp-3); color:var(--clr-text-light);">Ancient mechanics and deadly booby
+                traps stand between you and the pharaoh's greatest treasure.</p>
+              <div class="btn btn-ghost btn-sm mt-auto" style="margin-top:auto;">View Room <span class="arrow">→</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="reveal" style="transition-delay:.4s" data-svc-cat="horror">
+          <a href="service-details.html?service=asylum" class="service-card card h-100"
+            style="padding:0; display:flex; flex-direction:column;">
+            <div class="card-img-full" style="height:200px; flex-shrink:0;">
+              <img src="../assets/images/content/asylum.webp" alt="The Asylum">
+            </div>
+            <div style="padding:var(--sp-5); flex:1; display:flex; flex-direction:column;">
+              <h3 style="margin-bottom:var(--sp-2);">The Asylum</h3>
+              <p style="margin-bottom:var(--sp-3); color:var(--clr-text-light);">Survive the lockdown of Ward 8. The
+                patients aren't the only ones trapped inside anymore.</p>
+              <div class="btn btn-ghost btn-sm mt-auto" style="margin-top:auto;">View Room <span class="arrow">→</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Experience -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head center">
+        <div class="section-label">The Experience</div>
+        <h2 class="section-title">The VaultEscape Advantage</h2>
+      </div>
+      <div class="grid-4">
+        <div class="reveal text-center p-4">
+          <div class="mb-2" style="color:var(--clr-accent)"><i data-lucide="puzzle" style="width:40px;height:40px"></i>
+          </div>
+          <h4 class="mb-1">Hand-Crafted Puzzles</h4>
+          <p class="fs-sm text-muted">No generic solutions. Every lock, key, and mechanism is custom-designed for the
+            theme.</p>
+        </div>
+        <div class="reveal text-center p-4 delay-1">
+          <div class="mb-2" style="color:var(--clr-accent)"><i data-lucide="clapperboard"
+              style="width:40px;height:40px"></i></div>
+          <h4 class="mb-1">Live Interaction</h4>
+          <p class="fs-sm text-muted">Our Game Masters are in character, providing hints and story cues in real-time.
+          </p>
+        </div>
+        <div class="reveal text-center p-4 delay-2">
+          <div class="mb-2" style="color:var(--clr-accent)"><i data-lucide="gem" style="width:40px;height:40px"></i>
+          </div>
+          <h4 class="mb-1">High Immersive Values</h4>
+          <p class="fs-sm text-muted">Professional set design and cinematic soundscapes for total immersion.</p>
+        </div>
+        <div class="reveal text-center p-4 delay-3">
+          <div class="mb-2" style="color:var(--clr-accent)"><i data-lucide="zap" style="width:40px;height:40px"></i>
+          </div>
+          <h4 class="mb-1">Rapid Reset</h4>
+          <p class="fs-sm text-muted">We run back-to-back sessions. Your room will always be perfectly calibrated.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admission Packages Section -->
+  <section class="section border-top">
+    <div class="container">
+      <div class="section-head center reveal">
+        <div class="section-label">Pricing</div>
+        <h2 class="section-title">Admission Packages</h2>
+        <p class="text-muted max-w-600 mx-auto">Choose an experience that fits your group size and celebration needs. All bookings guarantee a fully immersive 60-minute adventure.</p>
+      </div>
+
+      <div class="grid-3 grid-equal mt-5">
+        <!-- Package 1 -->
+        <div class="reveal card h-100" style="padding: 40px; display: flex; flex-direction: column; text-align: center;">
+          <h3 style="margin-bottom: 8px;">Public Entry</h3>
+          <p class="fs-sm text-muted" style="margin-bottom: 24px;">Perfect for couples & small groups</p>
+          <div style="margin-bottom: 32px;"><span style="font-size: 2.5rem; font-weight: 700; color: var(--clr-primary);">$35</span><span class="text-muted">/person</span></div>
+          <ul class="text-left" style="margin-bottom: 40px; display: flex; flex-direction: column; gap: 12px; font-size: 0.95rem;">
+            <li class="flex align-start gap-2"><i data-lucide="check" style="color: var(--clr-accent); width: 18px; flex-shrink: 0;"></i> <span>Join up with other players</span></li>
+            <li class="flex align-start gap-2"><i data-lucide="check" style="color: var(--clr-accent); width: 18px; flex-shrink: 0;"></i> <span>60-Minute Game Time</span></li>
+            <li class="flex align-start gap-2"><i data-lucide="check" style="color: var(--clr-accent); width: 18px; flex-shrink: 0;"></i> <span>Standard Hint System</span></li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline" style="margin-top: auto; width: 100%;">Book Public</a>
+        </div>
+
+        <!-- Package 2 -->
+        <div class="reveal card h-100 delay-1" style="padding: 40px; display: flex; flex-direction: column; text-align: center; border: 2px solid var(--clr-accent); position: relative; box-shadow: var(--shadow-lg);">
+          <div style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); background: var(--clr-accent); color: white; padding: 4px 16px; font-weight: 600; font-size: 0.75rem; border-radius: 0 0 8px 8px; text-transform: uppercase;">Most Popular</div>
+          <h3 style="margin-bottom: 8px; margin-top: 16px;">Private Room</h3>
+          <p class="fs-sm text-muted" style="margin-bottom: 24px;">Exclusively for your team</p>
+          <div style="margin-bottom: 32px;"><span style="font-size: 2.5rem; font-weight: 700; color: var(--clr-primary);">$140</span><span class="text-muted">/group</span></div>
+          <ul class="text-left" style="margin-bottom: 40px; display: flex; flex-direction: column; gap: 12px; font-size: 0.95rem;">
+            <li class="flex align-start gap-2"><i data-lucide="check" style="color: var(--clr-accent); width: 18px; flex-shrink: 0;"></i> <span>Up to 4 players included</span></li>
+            <li class="flex align-start gap-2"><i data-lucide="check" style="color: var(--clr-accent); width: 18px; flex-shrink: 0;"></i> <span>$30 per additional player</span></li>
+            <li class="flex align-start gap-2"><i data-lucide="check" style="color: var(--clr-accent); width: 18px; flex-shrink: 0;"></i> <span>Dedicated Game Master</span></li>
+          </ul>
+          <a href="contact.html" class="btn btn-accent" style="margin-top: auto; width: 100%;">Book Private</a>
+        </div>
+
+        <!-- Package 3 -->
+        <div class="reveal card h-100 delay-2" style="padding: 40px; display: flex; flex-direction: column; text-align: center; background: var(--clr-primary-dark); color: white;">
+          <h3 style="margin-bottom: 8px; color: white;">VIP Corporate</h3>
+          <p class="fs-sm" style="margin-bottom: 24px; color: rgba(255,255,255,0.7);">Team building & celebration</p>
+          <div style="margin-bottom: 32px;"><span style="font-size: 2.5rem; font-weight: 700; color: var(--clr-accent);">Custom</span></div>
+          <ul class="text-left" style="margin-bottom: 40px; display: flex; flex-direction: column; gap: 12px; font-size: 0.95rem;">
+            <li class="flex align-start gap-2"><i data-lucide="check" style="color: var(--clr-accent); width: 18px; flex-shrink: 0;"></i> <span>Access to multiple rooms</span></li>
+            <li class="flex align-start gap-2"><i data-lucide="check" style="color: var(--clr-accent); width: 18px; flex-shrink: 0;"></i> <span>Catering & Drinks packages</span></li>
+            <li class="flex align-start gap-2"><i data-lucide="check" style="color: var(--clr-accent); width: 18px; flex-shrink: 0;"></i> <span>Custom puzzles & branding</span></li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline" style="margin-top: auto; width: 100%; border-color: rgba(255,255,255,0.2); color: white;">Request Quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-primary section-sm text-center">
+    <div class="container reveal">
+      <h2 class="text-white mb-2">Planning a Special Event?</h2>
+      <p class="text-light max-w-500 mx-auto mb-5" style="color: #fff;">From corporate team building to birthday
+        parties, VaultEscape offers
+        custom packages and full venue rental.</p>
+      <a href="contact.html" class="btn btn-accent btn-lg mt-3">Group Bookings <span class="arrow">→</span></a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+    <!-- ======================== FOOTER ======================== -->
+  <footer id="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <div class="logo-icon">
+              <img src="../assets/images/ui/logo.svg" alt="VaultEscape Logo" width="32" height="32">
+            </div>
+            <span>Vault<em>Escape</em></span>
+          </a>
+          <p>VaultEscape — Masterfully crafted immersive experiences designed to challenge your mind and thrill your
+            pulse. Escape the ordinary.</p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social-link" aria-label="LinkedIn">in</a>
+            <a href="#" class="footer-social-link" aria-label="Twitter">𝕏</a>
+            <a href="#" class="footer-social-link" aria-label="Facebook">f</a>
+            <a href="#" class="footer-social-link" aria-label="Avvo">A</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Experience Rooms</h5>
+          <nav class="footer-links" aria-label="Room themes">
+            <a href="service-details.html?service=haunted-mansion">Haunted Mansion</a>
+            <a href="service-details.html?service=prison-break">Prison Break</a>
+            <a href="service-details.html?service=spy-mission">Spy Mission</a>
+            <a href="service-details.html?service=treasure-hunt">Treasure Hunt</a>
+            <a href="services.html">Gift Cards</a>
+            <a href="contact.html">Group Bookings</a>
+          </nav>
+        </div>
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <nav class="footer-links" aria-label="Quick links">
+            <a href="about.html">Our Story</a>
+            <a href="blog.html">Escape Blog</a>
+            <a href="contact.html">Book A Room</a>
+            <a href="login.html">Player Portal</a>
+            <a href="404.html">404 Page</a>
+            <a href="coming-soon.html">Coming Soon</a>
+          </nav>
+        </div>
+        <div class="footer-col">
+          <h5>Connect</h5>
+          <div class="footer-contact-item"><span class="icon">📍</span><span>123 Mystery Lane, Suite 101<br />New York,
+              NY 10001</span></div>
+          <div class="footer-contact-item"><span class="icon">📞</span><span>(555) ESC-APES</span></div>
+          <div class="footer-contact-item"><span class="icon">✉️</span><span>hello@vaultescape.com</span></div>
+          <div class="footer-contact-item"><span class="icon">🕐</span><span>Mon – Sun: 10am – 11pm</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p style="margin:0">&copy; 2026 VaultEscape. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Play</a>
+          <a href="#">Waiver Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <script src="../assets/js/main.js"></script>
+  <script>
+    // Filter logic
+    document.querySelectorAll('[data-svc-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-svc-filter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.getAttribute('data-svc-filter');
+        document.querySelectorAll('[data-svc-cat]').forEach(card => {
+          card.style.display = (cat === 'all' || card.getAttribute('data-svc-cat') === cat) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>
+
+
+

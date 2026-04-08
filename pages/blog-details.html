@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <!-- Favicon -->
+  <link rel="icon" href="../assets/images/ui/favicon.svg" type="image/svg+xml">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="VaultEscape Journal — Behind-the-scenes room design insights and pro strategies from our game masters." />
+  <meta name="keywords" content="escape room tips, escape room strategy, puzzle guides, VaultEscape blog, game master secrets" />
+  <title>Article | VaultEscape News & Strategies</title>
+
+  <!-- SEO & Social Media -->
+  <link rel="canonical" href="https://vaultescape.com/pages/blog-details.html" />
+  <meta property="og:title" content="Article | VaultEscape News & Strategies" />
+  <meta property="og:description" content="Behind-the-scenes insights and pro strategies from VaultEscape game masters. Read the latest escape room guides." />
+  <meta property="og:image" content="../assets/images/ui/og-image.webp" />
+  <meta property="og:url" content="https://vaultescape.com/pages/blog-details.html" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Article | VaultEscape News & Strategies" />
+  <meta name="twitter:description" content="Pro tips and behind-the-scenes lore from the VaultEscape Journal." />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+      "@type": "Organization",
+      "name": "VaultEscape",
+      "url": "https://vaultescape.com"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://vaultescape.com/pages/blog-details.html"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/rtl.css">
+  <script src="../assets/js/plugins/lucide.min.js"></script>
+  <style>
+    /* ── Blog Details Editorial Styling ── */
+    span.blog-cat-badge {
+      display: none;
+    }
+
+    .bd-hero {
+      position: relative;
+      padding: 140px 0 100px;
+      color: white;
+      text-align: center;
+      background: var(--clr-primary-dark);
+      overflow: hidden;
+    }
+
+    .bd-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.35;
+      z-index: 0;
+      filter: blur(2px);
+    }
+
+    .bd-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(10, 38, 71, 0.4), rgba(10, 38, 71, 1));
+      z-index: 1;
+    }
+
+    .bd-hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .bd-title {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      line-height: 1.1;
+      margin-bottom: 32px;
+      max-width: 900px;
+      margin-inline: auto;
+      color: white;
+    }
+
+    /* Reading Layout */
+    .bd-main-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 64px;
+      padding: 80px 0;
+    }
+
+    .bd-article {
+      max-width: 800px;
+    }
+
+    /* Typography */
+    .bd-content {
+      font-size: 1.2rem;
+      line-height: 1.9;
+      color: var(--clr-text-light);
+    }
+
+    .bd-content p {
+      margin-bottom: 28px;
+    }
+
+    .bd-content h4 {
+      font-size: 1.75rem;
+      margin: 48px 0 24px;
+      color: var(--clr-primary);
+    }
+
+    .bd-content blockquote {
+      margin: 40px 0;
+      padding: 32px;
+      background: rgba(212, 175, 55, 0.05);
+      border-left: 4px solid var(--clr-accent);
+      font-style: italic;
+      font-size: 1.4rem;
+      color: var(--clr-primary);
+      border-radius: 0 12px 12px 0;
+    }
+
+    /* Author Bio */
+    .bd-author-section {
+      margin-top: 80px;
+      padding-top: 60px;
+      border-top: 1px solid var(--clr-border);
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .bd-author-img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: var(--clr-primary);
+      color: var(--clr-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      flex-shrink: 0;
+    }
+
+    .bd-author-info h5 {
+      margin-bottom: 8px;
+      font-size: 1.25rem;
+    }
+
+    .bd-author-info p {
+      font-size: .95rem;
+      color: var(--clr-text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* Sidebar */
+    .bd-sidebar {
+      position: sticky;
+      top: 120px;
+      align-self: start;
+    }
+
+    .bd-sidebar-box {
+      background: var(--clr-white);
+      border: 1px solid var(--clr-border);
+      padding: 32px;
+      border-radius: 20px;
+      margin-bottom: 32px;
+    }
+
+    .bd-sidebar-title {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--clr-accent);
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+
+    /* Related Grid */
+    .related-blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    /* Meta Utility */
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .85rem;
+      opacity: 0.8;
+      color: white;
+    }
+
+    .meta-item i {
+      width: 16px;
+      height: 16px;
+      color: var(--clr-accent);
+    }
+
+    @media (max-width: 1024px) {
+      .bd-main-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        padding: 60px 0;
+      }
+
+      .bd-sidebar {
+        position: static;
+        max-width: 100%;
+        display: grid;
+        gap: 24px;
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .bd-hero {
+        padding: 100px 0 60px;
+      }
+
+      .bd-title {
+        font-size: clamp(1.8rem, 6vw, 2.4rem);
+        margin-bottom: 24px;
+      }
+
+      .bd-main-grid {
+        gap: 32px;
+        padding: 40px 0;
+      }
+
+      .bd-content {
+        font-size: 1.05rem;
+      }
+
+      .bd-content blockquote {
+        padding: 24px;
+        font-size: 1.15rem;
+        margin: 32px 0;
+      }
+
+      .bd-content img {
+        max-width: 100%;
+        border-radius: 12px;
+      }
+
+      .related-blog-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .bd-author-section {
+        flex-direction: column;
+        text-align: center;
+        margin-top: 48px;
+        padding-top: 48px;
+      }
+
+      .bd-author-img {
+        width: 80px;
+        height: 80px;
+        font-size: 2rem;
+      }
+
+      .bd-sidebar {
+        grid-template-columns: 1fr;
+      }
+
+      .bd-sidebar-box {
+        margin-bottom: 0;
+      }
+    }
+
+    [data-theme="dark"] .bd-content h4 {
+      color: white;
+    }
+
+    [data-theme="dark"] .bd-content blockquote {
+      color: white;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    [data-theme="dark"] .bd-sidebar-box {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+
+<body id="blog-detail-page">
+  <!-- Navbar -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="VaultEscape Home">
+        <div class="logo-icon" aria-hidden="true">
+          <img src="../assets/images/ui/logo.svg" alt="VaultEscape Logo" width="32" height="32">
+        </div>
+        <span>Vault<em>Escape</em></span>
+      </a>
+
+      <ul class="nav-menu" role="list">
+        <li class="nav-item">
+          <span class="nav-link" tabindex="0" aria-haspopup="true">Home <span class="chevron"
+              aria-hidden="true">▾</span></span>
+          <div class="nav-dropdown" role="menu">
+            <a href="index.html" role="menuitem"><span class="dd-icon">🏠</span> Home 1 — Editorial</a>
+            <a href="index-2.html" role="menuitem"><span class="dd-icon">✨</span> Home 2 — Cinematic</a>
+          </div>
+        </li>
+        <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+        <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+        <li class="nav-item"><a href="blog.html" class="nav-link active">Blog</a></li>
+        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+        <li class="nav-item">
+          <span class="nav-link" tabindex="0" aria-haspopup="true">Pages <span class="chevron"
+              aria-hidden="true">▾</span></span>
+          <div class="nav-dropdown" role="menu">
+            <a href="404.html" role="menuitem"><span class="dd-icon">⚠️</span> 404 Error</a>
+            <a href="coming-soon.html" role="menuitem"><span class="dd-icon">⏳</span> Coming Soon</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <span class="nav-link" tabindex="0" aria-haspopup="true">Dashboard <span class="chevron"
+              aria-hidden="true">▾</span></span>
+          <div class="nav-dropdown" role="menu">
+            <a href="dashboard-admin.html" role="menuitem"><span class="dd-icon">⚙️</span> Admin Dashboard</a>
+            <a href="dashboard-user.html" role="menuitem"><span class="dd-icon">👤</span> User Dashboard</a>
+          </div>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="nav-toggle-btn" data-theme-toggle id="theme-toggle" aria-label="Toggle dark mode"
+          title="Toggle dark mode">🌙</button>
+        <button class="nav-toggle-btn" data-rtl-toggle id="rtl-toggle" aria-label="Toggle RTL/LTR layout"
+          title="Toggle RTL/LTR" style="font-size:.72rem;padding:0 6px;width:auto;min-width:48px">RTL →</button>
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="signup.html" class="btn btn-accent btn-sm">Get Started</a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-label="Mobile navigation">
+    <div class="mobile-nav">
+      <div class="mobile-nav-link" data-mobile-toggle="mob-home-sub">
+        Home <span>▾</span>
+      </div>
+      <div id="mob-home-sub" class="mobile-sub" style="display:none">
+        <a href="index.html" class="mobile-sub-item">🏠 Home 1 — Editorial</a>
+        <a href="index-2.html" class="mobile-sub-item">✨ Home 2 — Cinematic</a>
+      </div>
+      <a href="about.html" class="mobile-nav-link">About</a>
+      <a href="services.html" class="mobile-nav-link">Services</a>
+      <a href="blog.html" class="mobile-nav-link active">Blog</a>
+      <a href="contact.html" class="mobile-nav-link">Contact</a>
+      <div class="mobile-nav-link" data-mobile-toggle="mob-pages-sub">
+        Pages <span>▾</span>
+      </div>
+      <div id="mob-pages-sub" class="mobile-sub" style="display:none">
+        <a href="404.html" class="mobile-sub-item">⚠️ 404 Error</a>
+        <a href="coming-soon.html" class="mobile-sub-item">⏳ Coming Soon</a>
+      </div>
+      <div class="mobile-nav-link" data-mobile-toggle="mob-dash-sub">
+        Dashboard <span>▾</span>
+      </div>
+      <div id="mob-dash-sub" class="mobile-sub" style="display:none">
+        <a href="dashboard-admin.html" class="mobile-sub-item">⚙️ Admin Dashboard</a>
+        <a href="dashboard-user.html" class="mobile-sub-item">👤 User Dashboard</a>
+      </div>
+    </div>
+    <div class="mobile-actions">
+      <a href="login.html" class="btn btn-outline btn-sm w-100">Login</a>
+      <a href="signup.html" class="btn btn-accent btn-sm w-100">Get Started</a>
+    </div>
+    <div class="mobile-toggles">
+      <button class="nav-toggle-btn" data-theme-toggle aria-label="Toggle dark mode">🌙</button>
+      <button class="nav-toggle-btn" data-rtl-toggle aria-label="Toggle RTL"
+        style="font-size:.72rem;width:auto;min-width:48px;padding:0 6px">RTL →</button>
+    </div>
+  </div>
+
+  <!-- Editorial Hero -->
+  <header class="bd-hero">
+    <div id="bd-hero-bg" class="bd-hero-bg"></div>
+    <div class="bd-hero-overlay"></div>
+    <div class="container bd-hero-content">
+      <div class="reveal">
+        <div id="bd-meta" class="meta-row">
+          <!-- Dynamically Populated -->
+        </div>
+        <h1 id="bd-title" class="bd-title">Loading Article...</h1>
+      </div>
+    </div>
+  </header>
+
+  <!-- Article Section -->
+  <main class="container">
+    <div class="bd-main-grid">
+      <!-- Article Content -->
+      <article class="bd-article">
+        <div class="breadcrumb mb-5">
+          <a href="index.html">Home</a><span class="breadcrumb-sep">›</span>
+          <a href="blog.html">Journal</a><span class="breadcrumb-sep">›</span>
+          <span>Story</span>
+        </div>
+
+        <div id="bd-content" class="bd-content reveal">
+          <!-- Dynamically Populated -->
+        </div>
+
+        <!-- Author Bio -->
+        <div class="bd-author-section reveal">
+          <div class="bd-author-img"><i data-lucide="user"></i></div>
+          <div class="bd-author-info">
+            <h5>Written by <span id="bd-author-name">Alex Thorne</span></h5>
+            <p>Alex is the Master Game Designer at VaultEscape. With over a decade of experience in immersive theater
+              and puzzle mechanics, Alex crafts the stories that keep you guessing until the final second.</p>
+            <div class="flex gap-3">
+              <a href="#" class="fs-xs text-accent fw-700">Follow on 𝕏</a>
+              <a href="#" class="fs-xs text-accent fw-700">LinkedIn Profile</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Sidebar -->
+      <aside class="bd-sidebar">
+        <div class="bd-sidebar-box reveal-right">
+          <h5 class="bd-sidebar-title">Join the Insider List</h5>
+          <p class="fs-sm mb-4">Never miss a puzzle secret. Get monthly strategy guides delivered to your inbox.</p>
+          <form data-validate-form data-success-msg="You're on the list!">
+            <input type="email" class="form-control mb-3" data-validate="required,email"
+              placeholder="email@address.com">
+            <button type="submit" class="btn btn-accent btn-block btn-sm">Subscribe →</button>
+          </form>
+        </div>
+
+        <div class="bd-sidebar-box reveal-right">
+          <h5 class="bd-sidebar-title">Book an Adventure</h5>
+          <p class="fs-sm mb-4">Ready to test your skills? Our rooms are booking fast for the upcoming weekend.</p>
+          <a href="services.html" class="btn btn-primary btn-block btn-sm">View Rooms</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Related Articles -->
+  <section class="section section-alt border-top">
+    <div class="container">
+      <div class="section-head center">
+        <div class="section-label">Journal</div>
+        <h2 class="section-title">Explore More Stories</h2>
+      </div>
+      <div id="bd-related" class="related-blog-grid">
+        <!-- Dynamically Populated -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+    <!-- ======================== FOOTER ======================== -->
+  <footer id="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <div class="logo-icon">
+              <img src="../assets/images/ui/logo.svg" alt="VaultEscape Logo" width="32" height="32">
+            </div>
+            <span>Vault<em>Escape</em></span>
+          </a>
+          <p>VaultEscape — Masterfully crafted immersive experiences designed to challenge your mind and thrill your
+            pulse. Escape the ordinary.</p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social-link" aria-label="LinkedIn">in</a>
+            <a href="#" class="footer-social-link" aria-label="Twitter">𝕏</a>
+            <a href="#" class="footer-social-link" aria-label="Facebook">f</a>
+            <a href="#" class="footer-social-link" aria-label="Avvo">A</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Experience Rooms</h5>
+          <nav class="footer-links" aria-label="Room themes">
+            <a href="service-details.html?service=haunted-mansion">Haunted Mansion</a>
+            <a href="service-details.html?service=prison-break">Prison Break</a>
+            <a href="service-details.html?service=spy-mission">Spy Mission</a>
+            <a href="service-details.html?service=treasure-hunt">Treasure Hunt</a>
+            <a href="services.html">Gift Cards</a>
+            <a href="contact.html">Group Bookings</a>
+          </nav>
+        </div>
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <nav class="footer-links" aria-label="Quick links">
+            <a href="about.html">Our Story</a>
+            <a href="blog.html">Escape Blog</a>
+            <a href="contact.html">Book A Room</a>
+            <a href="login.html">Player Portal</a>
+            <a href="404.html">404 Page</a>
+            <a href="coming-soon.html">Coming Soon</a>
+          </nav>
+        </div>
+        <div class="footer-col">
+          <h5>Connect</h5>
+          <div class="footer-contact-item"><span class="icon">📍</span><span>123 Mystery Lane, Suite 101<br />New York,
+              NY 10001</span></div>
+          <div class="footer-contact-item"><span class="icon">📞</span><span>(555) ESC-APES</span></div>
+          <div class="footer-contact-item"><span class="icon">✉️</span><span>hello@vaultescape.com</span></div>
+          <div class="footer-contact-item"><span class="icon">🕐</span><span>Mon – Sun: 10am – 11pm</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p style="margin:0">&copy; 2026 VaultEscape. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Play</a>
+          <a href="#">Waiver Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <script src="../assets/js/main.js"></script>
+</body>
+
+</html>
+
+
+
