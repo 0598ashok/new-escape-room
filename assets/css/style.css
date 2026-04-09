@@ -1862,8 +1862,9 @@ p {
 }
 
 .badge-gold {
-  background: rgba(201, 168, 76, .15);
-  color: var(--clr-accent-dark);
+  background: rgba(201, 168, 76, .1);
+  color: var(--clr-accent);
+  border: 1px solid rgba(201, 168, 76, 0.3);
 }
 
 /* === Forms === */
@@ -2140,6 +2141,15 @@ p {
 .reveal-right.visible {
   opacity: 1;
   transform: translateX(0);
+}
+
+@media (max-width: 768px) {
+  .reveal-left, .reveal-right {
+    transform: translateY(16px) !important;
+  }
+  .reveal-left.visible, .reveal-right.visible {
+    transform: translateY(0) !important;
+  }
 }
 
 /* === Utilities === */
@@ -3331,6 +3341,12 @@ p {
   overflow: hidden;
   box-shadow: var(--shadow-md);
   margin-bottom: var(--sp-5);
+  max-width: 100%;
+}
+ 
+.map-wrapper iframe {
+  width: 100% !important;
+  max-width: 100%;
 }
 
 .disclaimer-box {
@@ -3583,17 +3599,41 @@ p {
    Global Mobile & Alignment Fixes (Phase 1-3)
    =================================================== */
 
-/* Tablet & Mobile Nav + Grids (<= 992px) */
-@media (max-width: 992px) {
-
+/* Narrow Desktop Optimization (1025px - 1200px) */
+@media (min-width: 1025px) and (max-width: 1200px) {
+  .nav-menu {
+    gap: 2px;
+  }
+  .nav-link {
+    padding: 10px 10px;
+    font-size: 0.82rem;
+  }
+  .nav-actions {
+    gap: 6px;
+  }
+  .nav-logo {
+    gap: 8px;
+    font-size: 1.25rem;
+  }
+}
+ 
+/* Tablet & Mobile Nav + Grids (<= 1024px) */
+@media (max-width: 1024px) {
+ 
   /* 1. Navbar Stacking */
   .nav-menu,
   .nav-actions {
     display: none !important;
   }
-
+ 
   .hamburger {
     display: flex !important;
+  }
+ 
+  /* Fix alignment and spacing within the navbar container */
+  .nav-inner {
+    justify-content: space-between;
+    width: 100%;
   }
 
   /* 2. Footer Responsive */
@@ -3637,6 +3677,10 @@ p {
 
   .grid-main-plus-side {
     grid-template-columns: 1fr !important;
+  }
+ 
+  .sm-justify-center {
+    justify-content: center !important;
   }
 }
 
@@ -3801,5 +3845,292 @@ p {
 
   .error-page .flex a {
     margin-bottom: 10px;
+  }
+}
+
+/* =====================================================
+   COMPREHENSIVE RESPONSIVE FIXES — FINAL PASS
+   Fixes: overflow, navbar, grids, content cropping
+   ===================================================== */
+
+/* === GLOBAL OVERFLOW PREVENTION === */
+html {
+  overflow-x: hidden !important;
+}
+
+body {
+  overflow-x: hidden !important;
+  max-width: 100vw;
+}
+
+/* Prevent any element from creating horizontal scroll */
+* {
+  min-width: 0;
+}
+
+/* Safe image/media */
+img, video, embed, object {
+  max-width: 100%;
+}
+
+iframe {
+  max-width: 100%;
+}
+
+/* === CONTAINER SAFETY === */
+.container,
+.container-sm {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* === SECTION CLIP === */
+section,
+header,
+footer {
+  overflow-x: hidden;
+}
+
+/* Clip cinematic hero orbs so they don't create scrollable area */
+.c-hero {
+  overflow: hidden !important;
+}
+
+/* === GRID CARD MIN-WIDTH SAFETY === */
+.grid-2 > *,
+.grid-3 > *,
+.grid-4 > *,
+.grid-auto > * {
+  min-width: 0;
+}
+
+.card,
+.service-card,
+.feature-card,
+.room-card,
+.blog-grid-card {
+  min-width: 0 !important;
+  box-sizing: border-box;
+}
+
+/* === NAVBAR STABILITY === */
+#navbar {
+  max-width: 100vw;
+}
+
+.nav-inner {
+  min-width: 0;
+}
+
+.nav-logo {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.hamburger {
+  flex-shrink: 0;
+}
+
+/* === MOBILE DRAWER WIDTH === */
+.mobile-drawer {
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box;
+}
+
+/* ─── 1024px and below ─── */
+@media (max-width: 1024px) {
+  /* Hero grid — Cinematic Home 2 */
+  .c-hero-grid {
+    grid-template-columns: 1fr !important;
+    text-align: center;
+  }
+
+  .c-hero-grid .hero-desc {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .c-hero-grid .hero-actions,
+  .c-hero-grid .hero-trust {
+    justify-content: center !important;
+  }
+
+  .hero-hud {
+    margin: 0 auto !important;
+    max-width: 540px;
+  }
+}
+
+/* ─── 768px and below ─── */
+@media (max-width: 768px) {
+
+  .container,
+  .container-sm {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  /* All standard grids → single column */
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .grid-auto {
+    grid-template-columns: 1fr !important;
+    gap: var(--sp-4);
+  }
+
+  /* Blog flex grid → single column */
+  .blog-grid {
+    flex-direction: column !important;
+  }
+
+  .blog-grid-card {
+    flex: 1 1 100% !important;
+    min-width: unset !important;
+  }
+
+  /* Cards fill width */
+  .card {
+    width: 100% !important;
+    max-width: 100%;
+  }
+
+  /* Page hero text clamp */
+  .page-hero h1 {
+    font-size: clamp(1.8rem, 7vw, 2.5rem) !important;
+    word-break: break-word;
+  }
+
+  .page-hero p {
+    max-width: 100%;
+    font-size: .95rem;
+  }
+
+  /* Force text word-wrap */
+  h1, h2, h3, h4, h5, h6, p {
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* Hero CTA buttons wrap cleanly */
+  .hero-cta-group,
+  .hero-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* Contact: form two-col → one-col */
+  .grid-2.mb-3 {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ─── 480px and below ─── */
+@media (max-width: 480px) {
+
+  .container,
+  .container-sm {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  h1 {
+    font-size: clamp(1.6rem, 8vw, 2.2rem) !important;
+  }
+
+  h2 {
+    font-size: clamp(1.4rem, 7vw, 1.9rem) !important;
+  }
+
+  /* Buttons full-width stacked on small screens */
+  .hero-cta-group,
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-cta-group .btn,
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* Reduce large button padding */
+  .btn-lg {
+    padding: 14px 24px;
+    font-size: .9rem;
+  }
+
+  /* Card body padding */
+  .card-body {
+    padding: var(--sp-3) !important;
+  }
+
+  /* Tables → horizontal scroll */
+  table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Footer single column */
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .footer-brand {
+    grid-column: 1 !important;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: var(--sp-2);
+    text-align: center;
+  }
+
+  .footer-bottom-links {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-2);
+  }
+}
+
+/* ─── 360px and below ─── */
+@media (max-width: 360px) {
+
+  .container,
+  .container-sm {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  h1 {
+    font-size: 1.5rem !important;
+  }
+
+  h2 {
+    font-size: 1.3rem !important;
+  }
+
+  .btn {
+    padding: 12px 16px;
+    font-size: .82rem;
+  }
+
+  .btn-lg {
+    padding: 12px 18px;
+    font-size: .85rem;
+  }
+
+  .section-label {
+    font-size: .68rem;
+  }
+
+  .hero-live-badge {
+    font-size: .68rem !important;
+    padding: 6px 12px !important;
   }
 }

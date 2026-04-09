@@ -113,8 +113,8 @@
     .founder-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: stretch;
+      gap: 60px;
+      align-items: start;
     }
     .founder-visual {
       position: relative;
@@ -124,13 +124,14 @@
     .founder-card {
       background: linear-gradient(135deg, var(--clr-primary), var(--clr-primary-light));
       border-radius: 24px;
-      padding: 48px 40px;
+      padding: 40px 32px;
       text-align: center;
       color: white;
       position: relative;
-      overflow: visible;
+      overflow: hidden;
       width: 100%;
-      max-width: 360px;
+      max-width: 400px;
+      box-sizing: border-box;
       box-shadow: 0 20px 60px rgba(10,38,71,.3);
       display: flex;
       flex-direction: column;
@@ -174,12 +175,14 @@
       z-index: 1;
     }
     .founder-badge {
-      position: absolute;
-      bottom: -20px;
-      right: -16px;
+      position: relative;
+      bottom: auto;
+      right: auto;
+      margin-top: 24px;
+      align-self: flex-end;
       background: var(--clr-accent);
       border-radius: 16px;
-      padding: 14px 18px;
+      padding: 12px 18px;
       text-align: center;
       box-shadow: 0 8px 24px rgba(201,168,76,.4);
     }
@@ -480,16 +483,22 @@
 
     /* Responsive */
     @media (max-width: 992px) {
-      .founder-grid { grid-template-columns: 1fr; gap: 48px; }
-      .founder-visual { order: -1; }
-      .founder-card { max-width: 320px; }
+      .founder-grid { grid-template-columns: 1fr; gap: 40px; }
+      .founder-visual { order: -1; display: flex; justify-content: center; }
+      .founder-card { max-width: 480px; margin: 0 auto; padding: 36px 28px; }
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .stat-item:nth-child(2)::after { display: none; }
       .skills-grid { grid-template-columns: 1fr; gap: 48px; }
       .cred-cards { grid-template-columns: 1fr 1fr; }
       .mv-grid { grid-template-columns: 1fr; }
     }
+
     @media (max-width: 640px) {
+      .founder-card { max-width: 100%; padding: 28px 20px; border-radius: 16px; }
+      .founder-emoji { font-size: 3.5rem; }
+      .founder-actions { flex-direction: column; }
+      .founder-actions .btn { width: 100%; justify-content: center; }
+      .founder-quote { padding: 14px 16px; }
       .timeline-spine { display: none; }
       .tl-item { grid-template-columns: 1fr; gap: 0; }
       .tl-item.right .tl-left,
@@ -499,6 +508,28 @@
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .stat-item::after { display: none; }
       .expertise-cards { grid-template-columns: 1fr 1fr; }
+      .cred-cards { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .founder-grid { gap: 28px; }
+      .founder-card { padding: 24px 16px; border-radius: 14px; }
+      .founder-emoji { font-size: 2.8rem; margin-bottom: 10px; }
+      .founder-name { font-size: 1.2rem; }
+      .founder-badge { padding: 10px 14px; }
+      .founder-badge-num { font-size: 1.5rem; }
+      .stats-grid { grid-template-columns: 1fr 1fr; gap: 0; }
+      .expertise-cards { grid-template-columns: 1fr; }
+      .mv-card { padding: 28px 20px; }
+      .about-hero-title { font-size: clamp(1.8rem, 7vw, 2.5rem) !important; }
+    }
+
+    @media (max-width: 360px) {
+      .founder-card { padding: 20px 12px; }
+      .founder-name { font-size: 1.1rem; }
+      .founder-emoji { font-size: 2.2rem; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .stat-item::after { display: none; }
       .cred-cards { grid-template-columns: 1fr; }
     }
   </style>
@@ -850,13 +881,13 @@
           <div class="cred-icon"><i data-lucide="award" class="about-icon-md"></i></div>
           <h4>TEPA Global</h4>
           <p>Themed Entertainment &amp; Puzzle Association — our industry's leading professional body.</p>
-          <span class="badge badge-success">Active Member</span>
+          <span class="badge badge-gold">Active Member</span>
         </div>
         <div class="cred-card reveal delay-1">
           <div class="cred-icon"><i data-lucide="medal" class="about-icon-md"></i></div>
           <h4>IAAPA</h4>
           <p>International Association of Amusement Parks and Attractions — global excellence standard.</p>
-          <span class="badge badge-success">Certified Member</span>
+          <span class="badge badge-gold">Certified Member</span>
         </div>
         <div class="cred-card reveal delay-2">
           <div class="cred-icon"><i data-lucide="trophy" class="about-icon-md"></i></div>
