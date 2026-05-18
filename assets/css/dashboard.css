@@ -6,6 +6,7 @@
   --dash-sidebar-width: 260px;
   --dash-sidebar-collapsed: 72px;
   --dash-topbar-height: 68px;
+  --dash-topbar-control-height: 40px;
   --dash-sidebar-bg: #ffffff;
   --dash-sidebar-border: #e5e7eb;
   --dash-surface: #f3f4f6;
@@ -226,6 +227,7 @@
   align-items: center;
   gap: 12px;
   padding: 6px 12px;
+  min-height: var(--dash-topbar-control-height);
   border-radius: var(--radius-md);
   cursor: pointer;
   transition: all .2s ease;
@@ -293,7 +295,8 @@
 .dash-topbar-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
 
 .dash-sidebar-toggle {
-  width: 36px; height: 36px;
+  width: var(--dash-topbar-control-height);
+  height: var(--dash-topbar-control-height);
   border-radius: 8px;
   display: flex; align-items: center; justify-content: center;
   color: var(--dash-text-muted);
@@ -324,7 +327,8 @@
 .dash-search-box svg { color: var(--dash-text-muted); }
 
 .dash-topbar-btn {
-  width: 36px; height: 36px;
+  width: var(--dash-topbar-control-height);
+  height: var(--dash-topbar-control-height);
   border-radius: 8px;
   display: flex; align-items: center; justify-content: center;
   color: var(--dash-text-muted);
@@ -334,6 +338,15 @@
   flex-shrink: 0;
 }
 .dash-topbar-btn:hover { background: var(--dash-surface); color: var(--clr-primary); }
+
+.dash-topbar-right .btn {
+  height: var(--dash-topbar-control-height);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 0;
+  padding-bottom: 0;
+}
 
 .topbar-page-title { font-weight: 600; font-size: .95rem; color: var(--dash-text-muted); }
 
@@ -474,6 +487,199 @@
 .dash-bar.accent { background: var(--clr-accent); }
 
 /* ─── TABLES ──────────────────────────────────── */
+.revenue-overview {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.revenue-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.revenue-metric-card,
+.revenue-insight-card {
+  background: linear-gradient(180deg, rgba(201,168,76,.08), rgba(201,168,76,0));
+  border: 1px solid var(--dash-card-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.revenue-metric-label,
+.revenue-aside-label {
+  font-size: .68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--dash-text-muted);
+}
+.revenue-metric-value {
+  margin-top: 8px;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--dash-text);
+  font-family: var(--font-heading);
+}
+.revenue-metric-meta,
+.revenue-insight-meta,
+.revenue-aside-meta {
+  margin-top: 8px;
+  font-size: .76rem;
+  line-height: 1.5;
+  color: var(--dash-text-muted);
+}
+.revenue-chart-shell {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+.revenue-chart-aside {
+  background: var(--dash-surface);
+  border: 1px solid var(--dash-card-border);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.revenue-aside-value {
+  font-size: 2rem;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--dash-text);
+  font-family: var(--font-heading);
+}
+.revenue-aside-stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--dash-card-border);
+  font-size: .78rem;
+  color: var(--dash-text-muted);
+}
+.revenue-aside-stat strong {
+  font-size: .82rem;
+  color: var(--dash-text);
+}
+.revenue-chart-stage {
+  position: relative;
+  min-height: 280px;
+  padding: 18px 18px 12px 46px;
+  border-radius: 12px;
+  border: 1px solid var(--dash-card-border);
+  background: linear-gradient(180deg, rgba(201,168,76,.06), rgba(201,168,76,0));
+  overflow: hidden;
+}
+.revenue-axis {
+  position: absolute;
+  left: 12px;
+  top: 18px;
+  bottom: 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: .68rem;
+  font-weight: 600;
+  color: var(--dash-text-muted);
+}
+.revenue-grid-lines {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  bottom: 34px;
+  left: 46px;
+  background-image: linear-gradient(to top, rgba(107,114,128,.08) 1px, transparent 1px);
+  background-size: 100% 25%;
+  pointer-events: none;
+}
+.revenue-chart-stage .dash-chart-wrap {
+  position: relative;
+  z-index: 1;
+  height: 230px;
+  padding: 0;
+  gap: 10px;
+}
+.revenue-bar-group {
+  flex: 1;
+  min-width: 42px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+.revenue-bar-value {
+  width: 100%;
+  min-height: 12px;
+  font-size: .68rem;
+  font-weight: 700;
+  color: var(--dash-text);
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity .2s, transform .2s;
+}
+.revenue-bar-group:hover .revenue-bar-value {
+  opacity: 1;
+  transform: translateY(0);
+}
+.revenue-chart-stage .dash-bar {
+  width: 100%;
+  max-width: 28px;
+  flex: none;
+  background: linear-gradient(180deg, var(--clr-accent), var(--clr-primary));
+  box-shadow: 0 10px 24px rgba(10,38,71,.14);
+}
+.revenue-chart-stage .dash-bar.accent {
+  background: linear-gradient(180deg, #f1d38a, var(--clr-accent));
+  box-shadow: 0 12px 24px rgba(201,168,76,.28);
+}
+.revenue-bar-label,
+.revenue-bar-bookings {
+  width: 100%;
+  font-size: .68rem;
+  color: var(--dash-text-muted);
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+}
+.revenue-bar-bookings {
+  font-size: .62rem;
+}
+.revenue-insights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.revenue-insight-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: .82rem;
+  color: var(--dash-text);
+  font-weight: 600;
+}
+.revenue-progress {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--dash-surface);
+  overflow: hidden;
+  margin-top: 12px;
+}
+.revenue-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--clr-accent), var(--clr-primary));
+}
+
 .dash-table-wrap { overflow-x: auto; }
 .dash-table {
   width: 100%;
@@ -914,6 +1120,22 @@
     box-shadow: 4px 0 20px rgba(0,0,0,.15);
   }
   .dash-grid-2-1, .dash-grid-1-2 { grid-template-columns: 1fr; }
+  .revenue-chart-shell,
+  .revenue-metrics,
+  .revenue-insights { grid-template-columns: 1fr; }
+  .revenue-chart-stage {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .revenue-chart-stage .dash-chart-wrap {
+    min-width: 560px;
+    padding-bottom: 2px;
+  }
+  .revenue-bar-value {
+    opacity: 1;
+    transform: none;
+    font-size: .62rem;
+  }
 }
 
 @media (max-width: 768px) {
@@ -924,6 +1146,18 @@
   .chat-layout { grid-template-columns: 1fr; height: auto; }
   .chat-sidebar-panel { display: none; }
   .dash-grid-2, .dash-grid-3 { grid-template-columns: 1fr; }
+  .revenue-overview {
+    padding: 16px;
+    gap: 14px;
+  }
+  .revenue-chart-shell {
+    gap: 12px;
+  }
+  .revenue-metric-card,
+  .revenue-chart-aside,
+  .revenue-insight-card {
+    padding: 14px;
+  }
   
   /* Topbar Mobile Fixes */
   .dash-topbar { padding: 0 16px; }
@@ -932,6 +1166,28 @@
   .dash-topbar-right [data-rtl-toggle],
   .dash-topbar-right .dash-user-info { display: none !important; }
   .dash-user-profile { padding: 0; background: none; border: none; }
+  .revenue-chart-stage {
+    min-height: auto;
+    padding: 14px 14px 12px;
+  }
+  .revenue-axis,
+  .revenue-grid-lines {
+    display: none;
+  }
+  .revenue-chart-stage .dash-chart-wrap {
+    height: 190px;
+    gap: 8px;
+    justify-content: space-between;
+    min-width: 520px;
+  }
+  .revenue-bar-value {
+    opacity: 1;
+    transform: none;
+    font-size: .62rem;
+  }
+  .revenue-chart-stage .dash-bar {
+    max-width: 20px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -941,6 +1197,26 @@
   .dash-topbar-right .dash-logout-btn,
   .dash-topbar-right #theme-toggle-btn { display: none !important; }
   .dash-topbar-btn { width: 34px; height: 34px; }
+  .dash-topbar-right .btn,
+  .dash-user-profile { min-height: 34px; height: 34px; }
   .dash-topbar-right .btn-sm { padding: 8px 12px; font-size: 0.7rem; letter-spacing: 0; }
   .dash-welcome-card { padding: 20px; }
+  .revenue-overview {
+    padding: 14px;
+  }
+  .revenue-chart-stage .dash-chart-wrap {
+    height: 170px;
+    gap: 6px;
+    min-width: 500px;
+  }
+  .revenue-chart-stage .dash-bar {
+    max-width: 16px;
+  }
+  .revenue-bar-label {
+    font-size: .62rem;
+  }
+  .revenue-bar-bookings,
+  .revenue-bar-value {
+    font-size: .56rem;
+  }
 }

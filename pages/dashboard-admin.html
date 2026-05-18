@@ -192,7 +192,85 @@
                 <button class="btn btn-sm btn-outline active">Yearly</button>
               </div>
             </div>
-            <div class="dash-chart-wrap" id="revenue-chart"></div>
+            <div class="revenue-overview">
+              <div class="revenue-metrics">
+                <div class="revenue-metric-card">
+                  <div class="revenue-metric-label">YTD Revenue</div>
+                  <div class="revenue-metric-value">$97.2K</div>
+                  <div class="revenue-metric-meta"><span class="trend-up"><i data-lucide="trending-up"></i> 18.4%</span> vs 2025</div>
+                </div>
+                <div class="revenue-metric-card">
+                  <div class="revenue-metric-label">Average Booking</div>
+                  <div class="revenue-metric-value">$228</div>
+                  <div class="revenue-metric-meta">427 bookings this year</div>
+                </div>
+                <div class="revenue-metric-card">
+                  <div class="revenue-metric-label">Best Month</div>
+                  <div class="revenue-metric-value">October</div>
+                  <div class="revenue-metric-meta">$15.8K collected</div>
+                </div>
+              </div>
+
+              <div class="revenue-chart-shell">
+                <div class="revenue-chart-aside">
+                  <div class="revenue-aside-label">Current Pace</div>
+                  <div class="revenue-aside-value">$8.1K</div>
+                  <div class="revenue-aside-meta">Projected to close above target by 12%</div>
+
+                  <div class="revenue-aside-stat">
+                    <span>Target</span>
+                    <strong>$7.2K / mo</strong>
+                  </div>
+                  <div class="revenue-aside-stat">
+                    <span>Peak Conversion</span>
+                    <strong>74% weekends</strong>
+                  </div>
+                  <div class="revenue-aside-stat">
+                    <span>VIP Mix</span>
+                    <strong>22% corporate</strong>
+                  </div>
+                </div>
+
+                <div class="revenue-chart-stage">
+                  <div class="revenue-axis">
+                    <span>$16K</span>
+                    <span>$12K</span>
+                    <span>$8K</span>
+                    <span>$4K</span>
+                    <span>$0</span>
+                  </div>
+                  <div class="revenue-grid-lines" aria-hidden="true"></div>
+                  <div class="dash-chart-wrap" id="revenue-chart"></div>
+                </div>
+              </div>
+
+              <div class="revenue-insights">
+                <div class="revenue-insight-card">
+                  <div class="revenue-insight-head">
+                    <span>Haunted Mansion</span>
+                    <strong>39%</strong>
+                  </div>
+                  <div class="revenue-progress"><span style="width:39%"></span></div>
+                  <div class="revenue-insight-meta">142 bookings &middot; $12.8K revenue</div>
+                </div>
+                <div class="revenue-insight-card">
+                  <div class="revenue-insight-head">
+                    <span>Spy Mission</span>
+                    <strong>28%</strong>
+                  </div>
+                  <div class="revenue-progress"><span style="width:28%"></span></div>
+                  <div class="revenue-insight-meta">104 bookings &middot; $9.2K revenue</div>
+                </div>
+                <div class="revenue-insight-card">
+                  <div class="revenue-insight-head">
+                    <span>Corporate Events</span>
+                    <strong>22%</strong>
+                  </div>
+                  <div class="revenue-progress"><span style="width:22%"></span></div>
+                  <div class="revenue-insight-meta">17 events &middot; $7.1K revenue</div>
+                </div>
+              </div>
+            </div>
           </div>
           <div class="dash-card">
             <div class="dash-card-header">
@@ -891,17 +969,33 @@
   (function initChart() {
     const wrap = document.getElementById('revenue-chart');
     if (!wrap) return;
-    const data = [40,55,45,70,60,85,72,90,68,95,82,100];
-    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    wrap.style.display = 'flex';
-    wrap.style.alignItems = 'flex-end';
-    wrap.style.gap = '6px';
-    wrap.style.padding = '0 8px 8px';
-    wrap.innerHTML = data.map((h, i) => `
-      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
-        <div title="${months[i]}: $${Math.round(h*324)}" style="width:100%;height:${h}%;background:${h===Math.max(...data)?'var(--clr-accent)':'var(--clr-primary)'};border-radius:4px 4px 0 0;opacity:.85;transition:opacity .2s;cursor:pointer;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.85"></div>
-        <div style="font-size:.6rem;color:var(--dash-text-muted);">${months[i]}</div>
-      </div>`).join('');
+    const data = [
+      { month: 'Jan', revenue: 6200, bookings: 28 },
+      { month: 'Feb', revenue: 8600, bookings: 34 },
+      { month: 'Mar', revenue: 7100, bookings: 31 },
+      { month: 'Apr', revenue: 10400, bookings: 42 },
+      { month: 'May', revenue: 9200, bookings: 38 },
+      { month: 'Jun', revenue: 12800, bookings: 53 },
+      { month: 'Jul', revenue: 11300, bookings: 47 },
+      { month: 'Aug', revenue: 13600, bookings: 58 },
+      { month: 'Sep', revenue: 9800, bookings: 41 },
+      { month: 'Oct', revenue: 15800, bookings: 64 },
+      { month: 'Nov', revenue: 13100, bookings: 49 },
+      { month: 'Dec', revenue: 14900, bookings: 57 }
+    ];
+    const maxRevenue = Math.max(...data.map(item => item.revenue));
+
+    wrap.innerHTML = data.map(item => {
+      const height = `${Math.max((item.revenue / maxRevenue) * 100, 14)}%`;
+      const isPeak = item.revenue === maxRevenue;
+      return `
+        <div class="revenue-bar-group">
+          <div class="revenue-bar-value">$${(item.revenue / 1000).toFixed(1)}K</div>
+          <div class="dash-bar${isPeak ? ' accent' : ''}" style="height:${height}" title="${item.month}: $${item.revenue.toLocaleString()} from ${item.bookings} bookings"></div>
+          <div class="revenue-bar-label">${item.month}</div>
+          <div class="revenue-bar-bookings">${item.bookings} bk</div>
+        </div>`;
+    }).join('');
   })();
 
   // ── Chat Send ──
